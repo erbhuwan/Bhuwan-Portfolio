@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#F4F4F5"/>
+  <rect x="16" y="16" width="368" height="368" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <circle cx="200" cy="170" r="46" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="200" cy="158" r="16" fill="#CBD5E1"/>
+  <path d="M172 198C178 183 188 178 200 178C212 178 222 183 228 198" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="352" cy="48" r="5" fill="#E11D48"/>
+  <text x="36" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#64748B">DUMMY PHOTO 08</text>
+  <text x="200" y="260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#1E293B">Ship Day</text>
+  <text x="200" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#64748B">/about/photo-8</text>
+  <line x1="145" y1="322" x2="255" y2="322" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+</svg>
