@@ -493,7 +493,7 @@ function mapContactSection(
  */
 export async function getPortfolioSiteData(): Promise<PortfolioSiteData> {
   "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 3600 });
+  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   cacheTag(
     "portfolio-site",
     "site-settings",

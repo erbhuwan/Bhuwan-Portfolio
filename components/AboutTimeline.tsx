@@ -391,7 +391,11 @@ export function AboutTimeline({
             </h4>
           </div>
 
-          <TimelineJourneyIllustration scrollProgress={smoothProgress} />
+          <TimelineJourneyIllustration
+            entries={entries}
+            activeIndex={safeIndex}
+            onSelectChapter={scrollToChapter}
+          />
         </div>
       </div>
     </div>

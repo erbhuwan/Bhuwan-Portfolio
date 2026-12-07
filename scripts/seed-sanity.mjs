@@ -73,17 +73,50 @@ async function run() {
     uploadImageAsset("public/twitter-image.png", "image/png"),
   ]);
 
+  const aboutPhotoDefs = [
+    {
+      path: "public/about/programming.jpg",
+      alt: "Laptop screen displaying React and JavaScript programming code",
+    },
+    {
+      path: "public/about/software-engineering.jpg",
+      alt: "Dual-monitor software engineering workstation running code and UI",
+    },
+    {
+      path: "public/about/embedded-systems.jpg",
+      alt: "Microcontroller board, breadboard, relay module, and jumper wires for embedded systems",
+    },
+    {
+      path: "public/about/electronics.jpg",
+      alt: "Digital and analog electronics oscilloscopes displaying signal waveforms",
+    },
+    {
+      path: "public/about/pcb.jpg",
+      alt: "Macro view of backlit green printed circuit board traces and vias",
+    },
+    {
+      path: "public/about/networking.jpg",
+      alt: "Rack-mounted Ethernet switches and structured network patch cabling",
+    },
+    {
+      path: "public/about/dbms.jpg",
+      alt: "Illuminated data center server racks housing database infrastructure",
+    },
+    {
+      path: "public/about/server-rack.jpg",
+      alt: "High-density server rack patch panel with structured network cables",
+    },
+  ];
+
   const galleryPhotos = [];
-  for (let i = 1; i <= 8; i += 1) {
-    const asset = await uploadImageAsset(
-      `public/about/photo-${i}.svg`,
-      "image/svg+xml"
-    );
+  for (let i = 0; i < aboutPhotoDefs.length; i += 1) {
+    const def = aboutPhotoDefs[i];
+    const asset = await uploadImageAsset(def.path, "image/jpeg");
     if (asset) {
       galleryPhotos.push({
-        _key: `photo-${i}`,
+        _key: `photo-${i + 1}`,
         image: asset,
-        alt: `Bhuwan snapshot ${i}`,
+        alt: def.alt,
       });
     }
   }
@@ -93,11 +126,11 @@ async function run() {
       _id: "siteSettings",
       _type: "siteSettings",
       brandName: "Bhuwan",
-      loaderRole: "Full-stack developer",
+      loaderRole: "Fullstack Developer",
       ...(portraitAsset ? { loaderPortrait: portraitAsset } : {}),
       resumeUrl:
         "https://drive.google.com/file/d/1dnAPHn3gpQyifeBU6230ILxr2HUNFTt7/view?usp=sharing",
-      githubUrl: "https://github.com",
+      githubUrl: "https://github.com/erbhuwan",
       navLinks: [
         { _key: "nav-projects", label: "Projects", href: "/#projects", iconKey: "folder" },
         { _key: "nav-skills", label: "Skills", href: "/#skills", iconKey: "code" },
@@ -107,13 +140,12 @@ async function run() {
       seo: {
         siteUrl: "https://bhuwanacharyaupadhyaya.com.np",
         siteTitle:
-          "Bhuwan Acharya Upadhyaya — Full-Stack Developer & Software Engineer",
+          "Bhuwan Acharya Upadhyaya — Fullstack Developer",
         metaDescription:
-          "Portfolio of Bhuwan Acharya Upadhyaya, a Full-Stack Developer and Software Engineer from Pokhara, Nepal building fast web products, scalable TypeScript and Node.js backends, Python/Django APIs, and connected IoT systems.",
+          "Portfolio of Bhuwan Acharya Upadhyaya, a Fullstack Developer from Pokhara, Nepal building fast web products, scalable TypeScript and Node.js backends, Python/Django APIs, and connected IoT systems.",
         keywords: [
           "Bhuwan Acharya Upadhyaya",
-          "Full-Stack Developer",
-          "Software Engineer",
+          "Fullstack Developer",
           "Next.js",
           "TypeScript",
           "Node.js",
@@ -133,7 +165,7 @@ async function run() {
       _type: "heroSection",
       ...(portraitAsset ? { portrait: portraitAsset } : {}),
       portraitAlt: "Portrait sketch of Bhuwan Acharya Upadhyaya",
-      roleEyebrow: "Full-Stack Developer",
+      roleEyebrow: "Fullstack Developer",
       headlinePrefix: "I build",
       morphPhrases: [
         "fast web products.",
@@ -291,7 +323,7 @@ async function run() {
       headingPrefix: "Who I",
       headingHighlight: "am.",
       paragraphs: [
-        "I'm Bhuwan Acharya Upadhyaya, a Full-Stack Developer and Software Engineer from Pokhara, Nepal, studying Electronics, Communication and Information Engineering at IOE, Western Regional Campus.",
+        "I'm Bhuwan Acharya Upadhyaya, a Fullstack Developer from Pokhara, Nepal, studying Electronics, Communication and Information Engineering at IOE, Western Regional Campus.",
         "I build reliable software across frontend interfaces, backend APIs, databases, and hardware-connected systems, and have mentored over 50 students in full-stack web development.",
       ],
       galleryPhotos,
@@ -433,12 +465,12 @@ async function run() {
         "Open to full-stack web, backend, and IoT collaborations. Email or reach out below.",
       email: "hello@bhuwanacharyaupadhyaya.com.np",
       socialLinks: [
-        { _key: "soc-github", platform: "github", label: "GitHub", url: "https://github.com" },
-        { _key: "soc-linkedin", platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com" },
-        { _key: "soc-x", platform: "x", label: "X", url: "https://x.com" },
-        { _key: "soc-instagram", platform: "instagram", label: "Instagram", url: "https://www.instagram.com" },
-        { _key: "soc-facebook", platform: "facebook", label: "Facebook", url: "https://www.facebook.com" },
-        { _key: "soc-whatsapp", platform: "whatsapp", label: "WhatsApp", url: "https://wa.me/" },
+        { _key: "soc-github", platform: "github", label: "GitHub", url: "https://github.com/erbhuwan" },
+        { _key: "soc-linkedin", platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/bhuwanacharya/" },
+        { _key: "soc-x", platform: "x", label: "X", url: "https://x.com/imbhuwanacharya" },
+        { _key: "soc-instagram", platform: "instagram", label: "Instagram", url: "https://www.instagram.com/bhuvi_bhuwan" },
+        { _key: "soc-facebook", platform: "facebook", label: "Facebook", url: "https://www.facebook.com/bhuwanacharya.998" },
+        { _key: "soc-whatsapp", platform: "whatsapp", label: "WhatsApp", url: "https://wa.me/9779745701384" },
       ],
       copyrightText: "© 2026 Bhuwan Acharya Upadhyaya. All rights reserved.",
     },
