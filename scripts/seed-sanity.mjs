@@ -247,7 +247,6 @@ async function run() {
             { _key: "s-ts", iconId: "ts", label: "TypeScript" },
             { _key: "s-js", iconId: "js", label: "JavaScript" },
             { _key: "s-tailwind", iconId: "tailwind", label: "Tailwind" },
-            { _key: "s-vite", iconId: "vite", label: "Vite" },
           ],
         },
         {
@@ -261,8 +260,7 @@ async function run() {
           skills: [
             { _key: "s-nodejs", iconId: "nodejs", label: "Node.js" },
             { _key: "s-express", iconId: "express", label: "Express" },
-            { _key: "s-python", iconId: "python", label: "Python" },
-            { _key: "s-django", iconId: "django", label: "Django" },
+            { _key: "s-nestjs", iconId: "nestjs", label: "NestJS" },
           ],
         },
         {
@@ -293,8 +291,6 @@ async function run() {
             { _key: "s-cpp", iconId: "cpp", label: "C++" },
             { _key: "s-c", iconId: "c", label: "C" },
             { _key: "s-arduino", iconId: "arduino", label: "Arduino / ESP32" },
-            { _key: "s-rpi", iconId: "raspberrypi", label: "Raspberry Pi" },
-            { _key: "s-qt", iconId: "qt", label: "PyQt5" },
           ],
         },
         {

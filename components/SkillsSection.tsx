@@ -68,7 +68,7 @@ function SectionEyebrow({ label }: { label: string }) {
 
 function SkillTile({ skill }: { skill: { id: string; label: string } }) {
   return (
-    <div className="group/skill inline-flex items-center gap-2 rounded-lg px-1.5 py-1 transition-transform duration-200 hover:-translate-y-0.5">
+    <div className="group/skill inline-flex items-center gap-2 rounded-lg py-1 pr-1.5 transition-transform duration-200 hover:-translate-y-0.5">
       <Image
         src={`https://skillicons.dev/icons?i=${skill.id}&theme=light`}
         alt=""
@@ -109,6 +109,7 @@ function SkillBentoCell({
   const gridSpanClass = GRID_SPAN_MAP[group.gridSpan] ?? GRID_SPAN_MAP.wide;
   const isSplit =
     group.bentoMode === "split-right" || group.bentoMode === "split-left";
+  const isTopBanner = group.bentoMode === "top-banner";
 
   return (
     <motion.div
@@ -128,15 +129,16 @@ function SkillBentoCell({
       >
         <div
           className={cn(
-            "relative z-10 flex w-full text-left",
+            "relative z-10 w-full text-left",
             isSplit
               ? "grid grid-cols-1 items-center gap-5 sm:grid-cols-12"
-              : "flex-col justify-between gap-5"
+              : "flex flex-col justify-between gap-5"
           )}
         >
           <div
             className={cn(
               "w-full overflow-hidden rounded-xl",
+              isTopBanner && "lg:flex lg:h-[164px] lg:items-start",
               group.bentoMode === "split-right" && "sm:col-span-5 sm:order-2",
               group.bentoMode === "split-left" && "sm:col-span-5 sm:order-1"
             )}
@@ -146,8 +148,8 @@ function SkillBentoCell({
 
           <div
             className={cn(
-              "flex flex-col justify-between",
-              isSplit ? "sm:col-span-7" : "flex-1",
+              "flex flex-col",
+              isSplit ? "sm:col-span-7" : "",
               group.bentoMode === "split-right" && "sm:order-1",
               group.bentoMode === "split-left" && "sm:order-2"
             )}
@@ -172,7 +174,7 @@ function SkillBentoCell({
             </div>
 
             {group.skills.length > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 pt-1">
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 pt-1">
                 {group.skills.map((skill) => (
                   <SkillTile key={`${skill.id}-${skill.label}`} skill={skill} />
                 ))}

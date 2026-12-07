@@ -35,20 +35,20 @@ const projectFields = /* groq */ `
 `;
 
 export const ALL_PROJECTS_QUERY = defineQuery(/* groq */ `
-  *[_type == "projects"] | order(coalesce(order, 999999) asc, coalesce(highlighted, false) desc, createdAt desc) {
+  *[_type == "projects" && !(_id in path("drafts.**"))] | order(coalesce(order, 999999) asc, coalesce(highlighted, false) desc, createdAt desc) {
     ${projectFields}
   }
 `);
 
 export const CATEGORIES_QUERY = defineQuery(/* groq */ `
-  *[_type == "category"] | order(title asc) {
+  *[_type == "category" && !(_id in path("drafts.**"))] | order(title asc) {
     _id,
     title
   }
 `);
 
 export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
-  "siteSettings": *[_type == "siteSettings"] | order(_updatedAt desc)[0] {
+  "siteSettings": *[_type == "siteSettings" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     brandName,
     loaderRole,
     loaderPortrait,
@@ -68,7 +68,7 @@ export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
       twitterImage
     }
   },
-  "heroSection": *[_type == "heroSection"] | order(_updatedAt desc)[0] {
+  "heroSection": *[_type == "heroSection" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     portrait,
     portraitAlt,
     roleEyebrow,
@@ -91,7 +91,7 @@ export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
       artworkKey
     }
   },
-  "projectsSection": *[_type == "projectsSection"] | order(_updatedAt desc)[0] {
+  "projectsSection": *[_type == "projectsSection" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     eyebrow,
     headingPrefix,
     headingHighlight,
@@ -102,7 +102,7 @@ export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
     calloutDescription,
     calloutCta{ label, href }
   },
-  "skillsSection": *[_type == "skillsSection"] | order(_updatedAt desc)[0] {
+  "skillsSection": *[_type == "skillsSection" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     eyebrow,
     headingPrefix,
     headingHighlight,
@@ -121,7 +121,7 @@ export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
       }
     }
   },
-  "aboutSection": *[_type == "aboutSection"] | order(_updatedAt desc)[0] {
+  "aboutSection": *[_type == "aboutSection" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     eyebrow,
     headingPrefix,
     headingHighlight,
@@ -162,7 +162,7 @@ export const PORTFOLIO_SITE_QUERY = defineQuery(/* groq */ `{
       description
     }
   },
-  "contactSection": *[_type == "contactSection"] | order(_updatedAt desc)[0] {
+  "contactSection": *[_type == "contactSection" && !(_id in path("drafts.**"))] | order(_updatedAt desc)[0] {
     eyebrow,
     heading,
     description,
